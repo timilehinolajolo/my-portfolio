@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import profilePic from './assets/my-image.jpg';
 
 const MyPortfolio = () => {
-  const [activePage, setActivePage] = useState('home'); 
+  const [activePage, setActivePage] = useState('home'); // 'home' | 'blog'
   const [activeNewsYear, setActiveNewsYear] = useState('2026');
   const [activeBlogCategory, setActiveBlogCategory] = useState('All');
 
@@ -95,7 +95,7 @@ const MyPortfolio = () => {
       summary:
         'Design and build clean, production web applications and user interfaces.',
       link: {
-        label: 'Software Portfolio ↗',
+        label: 'Software Portfolio',
         url: 'https://timilehinolajolo.netlify.app/'
       }
     },
@@ -109,8 +109,6 @@ const MyPortfolio = () => {
     }
   ];
 
-  // Strictly talks, panels, and engineering milestones (no blog posts)
-// Strictly talks, panels, leadership, scholarships, and engineering milestones (no blog posts)
   const newsByYear = {
     '2026': [
       {
@@ -203,7 +201,7 @@ const MyPortfolio = () => {
   };
 
   // Dedicated Blog World
-  const blogCategories = ['All', 'Tech', 'Books', 'Kitchen', 'Notes'];
+  const blogCategories = ['All', 'ML / DL', 'Books', 'Kitchen', 'Notes'];
 
   const blogPosts = [
     {
@@ -229,7 +227,6 @@ const MyPortfolio = () => {
         'This isn’t a success story, it’s a process story. A raw look at starting a tech journey with an old MacBook, a lot of rejection...',
       url: 'https://medium.com/@Timilehinolajolo/the-spark-in-the-dark-5a03ff50d0af'
     }
-    // Add future ML / DL, Books, or Kitchen posts here
   ];
 
   const filteredPosts =
@@ -238,22 +235,17 @@ const MyPortfolio = () => {
       : blogPosts.filter((post) => post.category === activeBlogCategory);
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans antialiased flex flex-col selection:bg-black selection:text-white">
+    <div className="min-h-screen bg-white text-neutral-900 font-serif antialiased flex flex-col overflow-x-hidden selection:bg-neutral-900 selection:text-white">
       {/* TOP NAVIGATION */}
-      <header className="w-full border-b border-neutral-200 bg-white sticky top-0 z-20">
-        <nav className="max-w-3xl mx-auto px-6 py-4 flex justify-between items-center">
-          <button
-            onClick={openHome}
-            className="text-sm font-medium tracking-tight text-black cursor-pointer"
-          >
-            Taiwo Timilehin Olajolo
-          </button>
-
-          <div className="flex items-center gap-6 text-sm text-neutral-600">
+      <header className="w-full border-b border-neutral-100 bg-white/95 backdrop-blur-sm sticky top-0 z-20">
+        <nav className="max-w-3xl mx-auto px-5 sm:px-6 py-4 flex justify-end items-center">
+          <div className="flex flex-wrap justify-end items-center gap-5 sm:gap-7 text-[15px] text-neutral-500">
             <button
               onClick={openHome}
-              className={`cursor-pointer hover:text-black transition-colors ${
-                activePage === 'home' ? 'text-black font-medium' : ''
+              className={`cursor-pointer hover:text-black transition-colors pb-0.5 ${
+                activePage === 'home'
+                  ? 'text-black border-b border-neutral-800'
+                  : ''
               }`}
             >
               Home
@@ -261,28 +253,30 @@ const MyPortfolio = () => {
             <a
               href="#research"
               onClick={(e) => handleSectionClick(e, 'research')}
-              className="hover:text-black transition-colors"
+              className="hover:text-black transition-colors pb-0.5"
             >
               Research
             </a>
             <a
               href="#experience"
               onClick={(e) => handleSectionClick(e, 'experience')}
-              className="hover:text-black transition-colors"
+              className="hover:text-black transition-colors pb-0.5"
             >
               Experience
             </a>
             <a
               href="#news"
               onClick={(e) => handleSectionClick(e, 'news')}
-              className="hover:text-black transition-colors"
+              className="hover:text-black transition-colors pb-0.5"
             >
               News
             </a>
             <button
               onClick={openBlog}
-              className={`cursor-pointer hover:text-black transition-colors ${
-                activePage === 'blog' ? 'text-black font-medium' : ''
+              className={`cursor-pointer hover:text-black transition-colors pb-0.5 ${
+                activePage === 'blog'
+                  ? 'text-black border-b border-neutral-800'
+                  : ''
               }`}
             >
               Blog
@@ -292,160 +286,172 @@ const MyPortfolio = () => {
       </header>
 
       {/* MAIN CONTENT */}
-      <main className="flex-grow max-w-3xl mx-auto px-6 py-12 w-full">
+      <main className="flex-grow max-w-3xl mx-auto px-5 sm:px-6 py-8 sm:py-12 w-full">
         {activePage === 'home' ? (
-          /* ================= MAIN ACADEMIC & ENGINEERING PAGE ================= */
           <div className="space-y-14">
             {/* HERO / BIO */}
-            <section className="flex flex-col-reverse sm:flex-row items-start justify-between gap-8">
-              <div className="space-y-4 flex-1">
-                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-black">
-                  Taiwo Timilehin Olajolo
-                </h1>
+            <section className="space-y-6">
+              <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
+                {/* Left Column (Name -> Mobile Photo -> Links -> Bio) */}
+                <div className="flex-1 space-y-6">
+                  <h1 className="text-4xl sm:text-[42px] font-normal tracking-tight text-black leading-[1.15]">
+                    Taiwo Timilehin
+                    <br className="sm:hidden" /> Olajolo
+                  </h1>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
-                  {headerLinks.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.url}
-                      target={item.label === 'Email' ? undefined : '_blank'}
-                      rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
-                      className="text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
-                    >
-                      {item.label}
-                    </a>
-                  ))}
+                  {/* Mobile Photo (Full width, rounded, neat) */}
+                  <div className="md:hidden w-full aspect-square max-w-sm mx-auto rounded-xl overflow-hidden bg-neutral-100">
+                    <img
+                      src={profilePic}
+                      alt="Taiwo Timilehin Olajolo"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+
+                  {/* Inline Links */}
+                  <div className="flex flex-wrap items-center justify-between sm:justify-start gap-x-6 gap-y-2 text-[15px]">
+                    {headerLinks.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.url}
+                        target={item.label === 'Email' ? undefined : '_blank'}
+                        rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
+                        className="text-neutral-600 underline underline-offset-4 decoration-neutral-400 hover:text-black hover:decoration-black transition-colors"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+
+                  {/* Bio Paragraphs */}
+                  <div className="space-y-4 text-[16px] leading-[1.75] text-neutral-800 text-justify">
+                    <p>
+                      I am Taiwo Timilehin Olajolo, a final-year Engineering student at the
+                      Federal University of Agriculture, Abeokuta (FUNAAB), Nigeria, where I
+                      also serve as Class Representative. Previously, I completed a 6-month
+                      industrial placement at Seven-Up Bottling Company, Ikeja, working across
+                      maintenance planning, utility operations, and automated production lines.
+                    </p>
+                    <p>
+                      My work sits at the intersection of applied machine learning for soil
+                      and water conservation, human-centered AI interfaces, and industrial
+                      workflow automation. I am particularly interested in building reliable
+                      technical systems and interfaces that help people understand, audit, and
+                      act on data-driven recommendations.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="space-y-3.5 text-[15px] leading-relaxed text-neutral-800 pt-2">
-                  <p>
-                    I am Taiwo Timilehin Olajolo, a final-year Engineering student at the
-                    Federal University of Agriculture, Abeokuta (FUNAAB), Nigeria,
-                    where I also serve as Class Representative. Previously, I completed a
-                    6-month industrial placement at Seven-Up Bottling Company, Ikeja,
-                    working across maintenance planning, utility operations, and automated
-                    production lines.
-                  </p>
-                  <p>
-                    My work sits at the intersection of applied machine learning for soil and
-                    water conservation, human-centered AI interfaces, and industrial workflow
-                    automation. I am particularly interested in building reliable technical
-                    systems and interfaces that help people understand, audit, and act on
-                    data-driven recommendations.
-                  </p>
+                {/* Desktop Photo */}
+                <div className="hidden md:block w-52 aspect-[4/5] rounded-xl overflow-hidden bg-neutral-100 flex-shrink-0 mt-2">
+                  <img
+                    src={profilePic}
+                    alt="Taiwo Timilehin Olajolo"
+                    className="w-full h-full object-cover object-top"
+                  />
                 </div>
-              </div>
-
-              <div className="w-36 sm:w-44 aspect-[4/5] border border-neutral-200 bg-neutral-50 overflow-hidden flex-shrink-0">
-                <img
-                  src={profilePic}
-                  alt="Taiwo Timilehin Olajolo"
-                  className="w-full h-full object-cover"
-                />
               </div>
             </section>
 
             {/* RESEARCH & PROJECTS */}
-            <section id="research" className="space-y-6 pt-2">
-              <h2 className="text-xl font-semibold tracking-tight text-black border-b border-neutral-200 pb-2">
+            <section id="research" className="space-y-7 pt-2">
+              <h2 className="text-3xl font-sans font-normal tracking-tight text-black">
                 Research &amp; Projects
               </h2>
 
-              <div className="space-y-7">
+              <div className="space-y-8">
                 {researchAndProjects.map((item, idx) => (
-                  <div key={idx} className="flex flex-col sm:flex-row gap-2 sm:gap-6">
-                    <div className="w-14 flex-shrink-0 pt-0.5">
-                      <span className="inline-block text-xs font-mono px-2 py-0.5 border border-neutral-300 text-neutral-700">
-                        {item.year}
-                      </span>
+                  <article key={idx} className="space-y-1.5">
+                    <div className="text-sm font-sans font-semibold text-neutral-500">
+                      {item.year}
                     </div>
+                    <h3 className="text-[17px] font-bold text-black leading-snug">
+                      {item.title}
+                    </h3>
+                    <p className="text-[15px] italic text-neutral-600">
+                      {item.authors}
+                    </p>
+                    <p className="text-[15px] text-neutral-700">
+                      {item.venue}
+                    </p>
+                    <p className="text-[15px] text-neutral-700 leading-relaxed pt-1">
+                      {item.summary}
+                    </p>
 
-                    <div className="space-y-1.5 flex-1">
-                      <h3 className="text-base font-semibold text-black leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-neutral-600">{item.authors}</p>
-                      <p className="text-sm italic text-neutral-700">{item.venue}</p>
-                      <p className="text-sm text-neutral-600 leading-relaxed pt-0.5">
-                        {item.summary}
-                      </p>
-
-                      {item.links.length > 0 && (
-                        <div className="flex flex-wrap gap-2 pt-1.5">
-                          {item.links.map((link, lIdx) => (
-                            <a
-                              key={lIdx}
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-xs font-mono px-2.5 py-1 border border-black text-black hover:bg-black hover:text-white transition-colors"
-                            >
-                              {link.label}
-                            </a>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                    {item.links.length > 0 && (
+                      <div className="flex flex-wrap gap-4 pt-1.5 text-[15px]">
+                        {item.links.map((link, lIdx) => (
+                          <a
+                            key={lIdx}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-neutral-600 underline underline-offset-4 decoration-neutral-400 hover:text-black hover:decoration-black transition-colors"
+                          >
+                            {link.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </article>
                 ))}
               </div>
             </section>
 
             {/* EXPERIENCE */}
-            <section id="experience" className="space-y-6 pt-2">
-              <h2 className="text-xl font-semibold tracking-tight text-black border-b border-neutral-200 pb-2">
+            <section id="experience" className="space-y-7 pt-2">
+              <h2 className="text-3xl font-sans font-normal tracking-tight text-black">
                 Experience
               </h2>
 
-              <div className="space-y-7">
+              <div className="space-y-8">
                 {experienceData.map((item, idx) => (
-                  <div key={idx} className="flex flex-col sm:flex-row gap-2 sm:gap-6">
-                    <div className="sm:w-36 flex-shrink-0 pt-0.5">
-                      <span className="text-xs font-mono text-neutral-500">
-                        {item.period}
-                      </span>
+                  <article key={idx} className="space-y-1.5">
+                    <div className="text-sm font-sans font-semibold text-neutral-500">
+                      {item.period}
                     </div>
+                    <h3 className="text-[17px] font-bold text-black leading-snug">
+                      {item.role}
+                    </h3>
+                    <p className="text-[15px] italic text-neutral-600">
+                      {item.org}
+                    </p>
+                    <p className="text-[15px] text-neutral-700 leading-relaxed pt-1">
+                      {item.summary}
+                    </p>
 
-                    <div className="space-y-1.5 flex-1">
-                      <h3 className="text-base font-semibold text-black leading-snug">
-                        {item.role}
-                      </h3>
-                      <p className="text-sm italic text-neutral-700">{item.org}</p>
-                      <p className="text-sm text-neutral-600 leading-relaxed pt-0.5">
-                        {item.summary}
-                      </p>
-
-                      {item.link && (
-                        <div className="pt-1.5">
-                          <a
-                            href={item.link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-block text-xs font-mono px-2.5 py-1 border border-black text-black hover:bg-black hover:text-white transition-colors"
-                          >
-                            {item.link.label}
-                          </a>
-                        </div>
-                      )}
-                    </div>
-                  </div>
+                    {item.link && (
+                      <div className="pt-1.5 text-[15px]">
+                        <a
+                          href={item.link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-neutral-600 underline underline-offset-4 decoration-neutral-400 hover:text-black hover:decoration-black transition-colors"
+                        >
+                          {item.link.label} ↗
+                        </a>
+                      </div>
+                    )}
+                  </article>
                 ))}
               </div>
             </section>
 
-            {/* NEWS (TALKS, PANELS & MILESTONES ONLY) */}
-            <section id="news" className="space-y-5 pt-2">
-              <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
-                <h2 className="text-xl font-semibold tracking-tight text-black">News</h2>
-                <div className="flex gap-2">
+            {/* NEWS */}
+            <section id="news" className="space-y-6 pt-2">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-3xl font-sans font-normal tracking-tight text-black">
+                  News
+                </h2>
+                <div className="flex gap-4 font-sans text-sm">
                   {Object.keys(newsByYear).map((year) => (
                     <button
                       key={year}
                       onClick={() => setActiveNewsYear(year)}
-                      className={`text-xs font-mono px-2.5 py-1 border transition-colors cursor-pointer ${
+                      className={`cursor-pointer pb-0.5 transition-colors ${
                         activeNewsYear === year
-                          ? 'bg-black text-white border-black'
-                          : 'bg-white text-neutral-600 border-neutral-300 hover:border-black hover:text-black'
+                          ? 'text-black font-semibold border-b-2 border-neutral-800'
+                          : 'text-neutral-400 hover:text-neutral-700'
                       }`}
                     >
                       {year}
@@ -454,23 +460,26 @@ const MyPortfolio = () => {
                 </div>
               </div>
 
-              <ul className="space-y-3.5 text-sm leading-relaxed text-neutral-800">
+              <ul className="space-y-4 text-[15px] leading-[1.7] text-neutral-800">
                 {newsByYear[activeNewsYear].map((entry, idx) => (
-                  <li key={idx} className="flex flex-col sm:flex-row gap-1 sm:gap-4">
-                    <span className="font-semibold text-black sm:w-24 flex-shrink-0">
+                  <li key={idx}>
+                    <span className="font-semibold text-neutral-500 mr-2">
                       {entry.date}:
                     </span>
-                    <span className="flex-1">
-                      {entry.text}{' '}
+                    <span>
+                      {entry.text}
                       {entry.link && (
-                        <a
-                          href={entry.link.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-black underline underline-offset-4 decoration-neutral-400 hover:decoration-black ml-1"
-                        >
-                          [{entry.link.label}]
-                        </a>
+                        <>
+                          {' '}
+                          <a
+                            href={entry.link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-neutral-600 underline underline-offset-4 decoration-neutral-400 hover:text-black hover:decoration-black transition-colors"
+                          >
+                            {entry.link.label}
+                          </a>
+                        </>
                       )}
                     </span>
                   </li>
@@ -484,17 +493,17 @@ const MyPortfolio = () => {
             <div className="space-y-4 border-b border-neutral-200 pb-6">
               <button
                 onClick={openHome}
-                className="text-xs font-mono text-neutral-500 hover:text-black transition-colors cursor-pointer"
+                className="text-sm font-sans text-neutral-500 hover:text-black transition-colors cursor-pointer"
               >
                 ← Back to Home
               </button>
 
               <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
                 <div className="space-y-1.5">
-                  <h1 className="text-3xl font-semibold tracking-tight text-black">
+                  <h1 className="text-4xl font-normal tracking-tight text-black">
                     Blog
                   </h1>
-                  <p className="text-sm text-neutral-600 max-w-xl leading-relaxed">
+                  <p className="text-[15px] text-neutral-600 max-w-xl leading-relaxed">
                     A separate corner for technical notes on ML &amp; DL, book summaries, kitchen experiments, and personal essays.
                   </p>
                 </div>
@@ -503,22 +512,22 @@ const MyPortfolio = () => {
                   href="https://medium.com/@timilehinolajolo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-mono text-black underline underline-offset-4 hover:text-neutral-500 flex-shrink-0"
+                  className="text-sm text-neutral-600 underline underline-offset-4 decoration-neutral-400 hover:text-black hover:decoration-black flex-shrink-0"
                 >
                   Medium ↗
                 </a>
               </div>
 
               {/* Category Filter Tabs */}
-              <div className="flex flex-wrap gap-2 pt-2">
+              <div className="flex flex-wrap gap-5 pt-2 font-sans text-sm">
                 {blogCategories.map((category) => (
                   <button
                     key={category}
                     onClick={() => setActiveBlogCategory(category)}
-                    className={`text-xs font-mono px-3 py-1 border transition-colors cursor-pointer ${
+                    className={`cursor-pointer pb-0.5 transition-colors ${
                       activeBlogCategory === category
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-neutral-600 border-neutral-300 hover:border-black hover:text-black'
+                        ? 'text-black font-semibold border-b-2 border-neutral-800'
+                        : 'text-neutral-400 hover:text-neutral-700'
                     }`}
                   >
                     {category}
@@ -529,35 +538,33 @@ const MyPortfolio = () => {
 
             {/* Posts List */}
             {filteredPosts.length > 0 ? (
-              <div className="divide-y divide-neutral-200">
+              <div className="space-y-8">
                 {filteredPosts.map((post, idx) => (
-                  <article key={idx} className="py-6 first:pt-0 space-y-2">
-                    <div className="flex items-center gap-3 text-xs font-mono text-neutral-500">
+                  <article key={idx} className="space-y-1.5">
+                    <div className="flex items-center gap-2 text-xs font-sans font-semibold text-neutral-500">
                       <span>{post.date}</span>
                       <span>·</span>
-                      <span className="uppercase tracking-wider text-black">
-                        {post.category}
-                      </span>
+                      <span className="uppercase tracking-wider">{post.category}</span>
                     </div>
-                    <h2 className="text-lg font-semibold text-black leading-snug">
+                    <h2 className="text-lg font-bold text-black leading-snug">
                       <a
                         href={post.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="hover:underline underline-offset-4"
+                        className="hover:underline underline-offset-4 decoration-neutral-400"
                       >
                         {post.title}
                       </a>
                     </h2>
-                    <p className="text-sm text-neutral-600 leading-relaxed">
+                    <p className="text-[15px] text-neutral-700 leading-relaxed">
                       {post.excerpt}
                     </p>
-                    <div className="pt-1">
+                    <div className="pt-1 text-sm">
                       <a
                         href={post.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs font-mono text-black underline underline-offset-4 hover:text-neutral-500"
+                        className="text-neutral-600 underline underline-offset-4 decoration-neutral-400 hover:text-black hover:decoration-black transition-colors"
                       >
                         Read ↗
                       </a>
@@ -566,11 +573,11 @@ const MyPortfolio = () => {
                 ))}
               </div>
             ) : (
-              <div className="py-12 border border-dashed border-neutral-300 text-center space-y-1">
-                <p className="text-sm font-medium text-black">
+              <div className="py-12 border border-dashed border-neutral-200 rounded-lg text-center space-y-1">
+                <p className="text-base text-black">
                   No posts in {activeBlogCategory} yet.
                 </p>
-                <p className="text-xs font-mono text-neutral-500">
+                <p className="text-sm font-sans text-neutral-500">
                   Coming soon.
                 </p>
               </div>
@@ -580,8 +587,8 @@ const MyPortfolio = () => {
       </main>
 
       {/* FOOTER */}
-      <footer className="w-full border-t border-neutral-200 mt-12">
-        <div className="max-w-3xl mx-auto px-6 py-6 text-xs text-neutral-500">
+      <footer className="w-full border-t border-neutral-100 mt-14">
+        <div className="max-w-3xl mx-auto px-5 sm:px-6 py-6 text-xs font-sans text-neutral-500">
           © Copyright 2026 Taiwo Timilehin Olajolo. Last updated: Dec, 2026.
         </div>
       </footer>
