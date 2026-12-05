@@ -110,16 +110,32 @@ const MyPortfolio = () => {
   ];
 
   // Strictly talks, panels, and engineering milestones (no blog posts)
+// Strictly talks, panels, leadership, scholarships, and engineering milestones (no blog posts)
   const newsByYear = {
     '2026': [
       {
-        date: 'Nov 2026',
+        date: 'Dec 2026',
+        text: 'Accepted as a speaker at PyCon Namibia 2027 (Windhoek, Namibia) to present "Rooted in Data: Applying Machine Learning to Soil and Water Conservation," with a full travel grant.',
+        link: null
+      },
+      {
+        date: 'Oct 2026',
+        text: 'Appointed as the first GitHub Campus Expert at FUNAAB, facilitating campus-wide access to developer resources and technical workshops.',
+        link: null
+      },
+      {
+        date: 'Oct 2026',
+        text: 'Selected as Frontend Lead for Google Developer Groups (GDG) on Campus, FUNAAB—co-leading technical workshops and projects for a 2,000+ student community.',
+        link: null
+      },
+      {
+        date: 'Oct 2026',
         text: 'Delivered a technical talk, "Designing React Interfaces for AI That Cannot Be Trusted by Default," at CityJS Lagos.',
         link: null
       },
       {
-        date: 'Nov 2026',
-        text: 'Spoke at the Nigerian Institution of Agricultural Engineering (Student Body), FUNAAB on "Engineering Beyond the Classroom: Building Skills for the Future."',
+        date: 'Sep 2026',
+        text: 'Spoke at the NIAESB Orientation Conference, FUNAAB on "Becoming Tech-Savvy: Beyond the Classroom."',
         link: {
           label: 'View',
           url: 'https://drive.google.com/file/d/1AzbqdTLdK60VbBIfm7ymhUkh9WPbdKpl/view'
@@ -145,24 +161,49 @@ const MyPortfolio = () => {
       },
       {
         date: 'Jun 2026',
-        text: 'Led a live-coding workshop, "From Static to Interactive: Your First Step in JS," as a Microsoft Learn Student Ambassador, FUNAAB.',
+        text: 'Awarded the React Summit US 2026 Scholarship ($2,000 scholarship and full remote-access grant).',
+        link: null
+      },
+      {
+        date: 'Jun 2026',
+        text: 'Led a live-coding workshop, "From Static to Interactive: Your First Step in JS," as a Microsoft Student Ambassador, FUNAAB.',
         link: {
           label: 'View',
           url: 'https://drive.google.com/file/d/1L6o-fBkElueJ6S2wUNUMVhVu3Rkx87zH/view?usp=drivesdk'
         }
+      },
+      {
+        date: 'Apr 2026',
+        text: 'Selected as a Microsoft Student Ambassador (MSA), hosting technical advocacy events and JavaScript workshops at FUNAAB.',
+        link: null
       }
     ],
     '2025': [
       {
+        date: 'Nov 2025',
+        text: 'Selected as a SkillUp Africa 1.0 Scholarship recipient, receiving a MacBook and ₦1,000,000 award.',
+        link: null
+      },
+      {
+        date: 'Sep 2025',
+        text: 'Spoke at the NIAESB Orientation Conference, FUNAAB on "Engineering Beyond the Classroom."',
+        link: null
+      },
+      {
         date: 'Sep 2025',
         text: 'Completed my summer engineering internship at Emobella Engineering, working on facility design calculations and technical drafting in MATLAB and AutoCAD.',
+        link: null
+      },
+      {
+        date: 'Jan 2025',
+        text: 'Selected among the top 10% of applicants for the Tech4Dev Women Techsters Fellowship (Class of 2026), receiving a $2,000 scholarship for the software development track.',
         link: null
       }
     ]
   };
 
   // Dedicated Blog World
-  const blogCategories = ['All', 'ML / DL', 'Books', 'Kitchen', 'Notes'];
+  const blogCategories = ['All', 'Tech', 'Books', 'Kitchen', 'Notes'];
 
   const blogPosts = [
     {
