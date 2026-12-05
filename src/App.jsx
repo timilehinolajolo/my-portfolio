@@ -1,386 +1,549 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState } from 'react';
 import profilePic from './assets/my-image.jpg';
 
 const MyPortfolio = () => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [activePage, setActivePage] = useState('home'); 
+  const [activeNewsYear, setActiveNewsYear] = useState('2026');
+  const [activeBlogCategory, setActiveBlogCategory] = useState('All');
 
-  // Track mouse for the subtle background mesh effect
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-    };
-    
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  // Animation variants
-  const meltIn = {
-    hidden: { opacity: 0, filter: 'blur(12px)', y: 30 },
-    visible: { 
-      opacity: 1, 
-      filter: 'blur(0px)', 
-      y: 0,
-      transition: { duration: 1.2, ease: [0.16, 1, 0.3, 1] }
+  const handleSectionClick = (e, sectionId) => {
+    e.preventDefault();
+    if (activePage !== 'home') {
+      setActivePage('home');
+      setTimeout(() => {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 50);
+    } else {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
     }
   };
 
-  const staggerContainer = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15, delayChildren: 0.1 }
-    }
+  const openHome = () => {
+    setActivePage('home');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Social Links Data
-  const socialLinks = [
-    { 
-      name: 'Github', 
-      url: 'https://github.com/timilehinolajolo',
-      color: '#000000',
-      icon: (
-        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
-        </svg>
-      )
+  const openBlog = () => {
+    setActivePage('blog');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const headerLinks = [
+    { label: 'Email', url: 'mailto:timilehin.olajolo@gmail.com' },
+    { label: 'CV', url: '#' },
+    { label: 'GitHub', url: 'https://github.com/timilehinolajolo' },
+    { label: 'LinkedIn', url: 'https://linkedin.com/in/timilehinolajolo' },
+    { label: 'Medium', url: 'https://medium.com/@timilehinolajolo' }
+  ];
+
+  const researchAndProjects = [
+    {
+      year: '2026',
+      title: 'Soil Moisture Prediction & ML-Informed Irrigation Scheduling for Smallholder Farms',
+      authors: 'Olajolo, T. T.',
+      venue: 'Federal University of Agriculture, Abeokuta (FUNAAB)',
+      summary:
+        'Developed Linear Regression and Random Forest models using local FUNAAB environmental measurements (temperature, relative humidity, rainfall, and sampling depth) to predict soil moisture and support precision irrigation.',
+      links: [
+        { label: 'Code', url: 'https://github.com/timilehinolajolo/soil-moisture-ml' }
+      ]
     },
-    { 
-      name: 'LinkedIn', 
-      url: 'https://linkedin.com/in/timilehinolajolo',
-      color: '#0A66C2',
-      icon: (
-        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-          <rect x="2" y="9" width="4" height="12"></rect>
-          <circle cx="4" cy="4" r="2"></circle>
-        </svg>
-      )
+    {
+      year: '2026',
+      title: 'Interface Design, Explanations, and User Trust in AI-Generated Recommendations',
+      authors: 'Olajolo, T. T., & Collaborator',
+      venue: 'Undergraduate HCI Research Project',
+      summary:
+        'Investigating how frontend interface patterns and explanation structures influence users’ ability to audit, question, and calibrate trust in AI recommendations.',
+      links: []
     },
-    { 
-      name: 'X', 
-      url: 'https://x.com/_timilehintaiwo',
-      color: '#000000',
-      icon: (
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-        </svg>
-      )
+    {
+      year: '2026',
+      title: 'SAP S/4HANA Maintenance Workflow Automation',
+      authors: 'Olajolo, T. T.',
+      venue: 'Seven-Up Bottling Company, Ikeja (Industrial Placement)',
+      summary:
+        'Built custom VBA scripts using the SAP GUI Scripting API to automate repetitive maintenance planning and logging workflows across plant utility and production line operations.',
+      links: []
     },
-    { 
-      name: 'Medium', 
-      url: 'https://medium.com/@timilehinolajolo',
-      color: '#000000',
-      icon: (
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
-           <path d="M2.846 6.887c.03-.295-.083-.586-.303-.784l-2.24-2.7v-.403h7.358l5.378 11.798 4.718-11.798h6.924v.403l-1.916 1.837c-.165.126-.247.333-.213.538v13.498c-.034.204.048.411.213.537l1.871 1.837v.403h-9.412v-.403l1.936-1.882c.19-.19.19-.246.19-.537V7.794l-5.389 13.608h-.728L1.583 7.794v10.113c-.027.32.086.637.303.864l2.553 3.089v.403H.016v-.403l2.584-3.09c.21-.22.32-.527.295-.837V6.887h-.049z"/>
-        </svg>
-      )
+    {
+      year: '2025',
+      title: 'Mini Rice Rotary Dryer Model',
+      authors: 'Olajolo, T. T. (Team Leader), et al.',
+      venue: 'Department of Agricultural & Bioresources Engineering, FUNAAB',
+      summary:
+        'Led a 10-person team to design and fabricate a continuous-flow prototype superheated steam dryer for paddy rice with a gravity-feed hopper and custom steam generation.',
+      links: []
     }
   ];
 
-  // Engineering Projects Data - News Style (Shortened, No Dates)
-  const projectsData = [
+  const experienceData = [
     {
-      title: "Mini Rice Rotary Dryer Model",
-      role: "Team Leader",
-      desc: "Led a 10-person team to fabricate a continuous-flow prototype superheated steam dryer for paddy rice. Constructed with accessible materials, it features a gravity-feed hopper and custom steam generation to simulate energy-efficient thermal processing."
+      period: 'Mar 2026 — Sep 2026',
+      role: 'Engineering Intern (Industrial Placement)',
+      org: 'Seven-Up Bottling Company, Ikeja',
+      summary:
+        'Rotated across maintenance planning, utility operations, and automated production lines. Built VBA scripts with the SAP GUI Scripting API to automate maintenance planning workflows.',
+      link: null
     },
     {
-      title: "ML-Informed Irrigation Scheduling Framework",
-      role: "Student Researcher",
-      desc: "Designed an ML-based framework to optimize irrigation frequency for smallholder farms. It translates complex soil and weather data into practical, actionable agricultural extension advice to maximize water use efficiency and crop yield."
+      period: '2024 — Present',
+      role: 'Software Developer',
+      org: 'Independent',
+      summary:
+        'Design and build clean, production web applications and user interfaces.',
+      link: {
+        label: 'Software Portfolio ↗',
+        url: 'https://timilehinolajolo.netlify.app/'
+      }
+    },
+    {
+      period: 'Jul 2025 — Sep 2025',
+      role: 'Engineering Intern',
+      org: 'Emobella Engineering',
+      summary:
+        'Assisted with engineering design calculations, structural planning, and technical drafting using MATLAB and AutoCAD.',
+      link: null
     }
   ];
 
-  // Blog Posts Data
-const blogPosts = [
-    { 
-      title: "The Career Catalyst: The Early Starter Blueprint", 
-      tag: "Panel Moderator - Students' Union Government, FUNAAB", 
-      date: "August 2026", 
-      linkText: "view event",
-      url: "#",
-      desc: "Moderated a high-impact career masterclass featuring industry leaders in entrepreneurship, engineering, and finance, focused on equipping students with practical strategies for the professional world."
+  // Strictly talks, panels, and engineering milestones (no blog posts)
+  const newsByYear = {
+    '2026': [
+      {
+        date: 'Nov 2026',
+        text: 'Delivered a technical talk, "Designing React Interfaces for AI That Cannot Be Trusted by Default," at CityJS Lagos.',
+        link: null
+      },
+      {
+        date: 'Nov 2026',
+        text: 'Spoke at the Nigerian Institution of Agricultural Engineering (Student Body), FUNAAB on "Engineering Beyond the Classroom: Building Skills for the Future."',
+        link: {
+          label: 'View',
+          url: 'https://drive.google.com/file/d/1AzbqdTLdK60VbBIfm7ymhUkh9WPbdKpl/view'
+        }
+      },
+      {
+        date: 'Sep 2026',
+        text: 'Completed my 6-month industrial placement at Seven-Up Bottling Company, Ikeja, rotating across maintenance planning, utilities, and automated production lines, and defended my technical report.',
+        link: null
+      },
+      {
+        date: 'Aug 2026',
+        text: 'Moderated "The Career Catalyst: The Early Starter Blueprint" panel for the Students’ Union Government, FUNAAB.',
+        link: null
+      },
+      {
+        date: 'Jul 2026',
+        text: 'Moderated a virtual panel on "Building Connected Systems: Embedded Systems, IoT & AI" for the Agricultural Society of Automation Practicing Engineers.',
+        link: {
+          label: 'Event',
+          url: 'https://calendar.google.com/calendar/u/0/share?slt=1AczbfHNm6RKZj2twNf7f7WwgAEUA2uW8Km1mvDdsW3FMJXSr5Zgb3LeunhI4fDq9q3nvJX6dTrM93w'
+        }
+      },
+      {
+        date: 'Jun 2026',
+        text: 'Led a live-coding workshop, "From Static to Interactive: Your First Step in JS," as a Microsoft Learn Student Ambassador, FUNAAB.',
+        link: {
+          label: 'View',
+          url: 'https://drive.google.com/file/d/1L6o-fBkElueJ6S2wUNUMVhVu3Rkx87zH/view?usp=drivesdk'
+        }
+      }
+    ],
+    '2025': [
+      {
+        date: 'Sep 2025',
+        text: 'Completed my summer engineering internship at Emobella Engineering, working on facility design calculations and technical drafting in MATLAB and AutoCAD.',
+        link: null
+      }
+    ]
+  };
+
+  // Dedicated Blog World
+  const blogCategories = ['All', 'ML / DL', 'Books', 'Kitchen', 'Notes'];
+
+  const blogPosts = [
+    {
+      title: 'WAR ROOM: THE BATTLES WE FIGHT ON OUR KNEES',
+      date: 'Oct 9, 2026',
+      category: 'Books',
+      excerpt: 'Reflections on War Room by Chris Fabry.',
+      url: 'https://medium.com/@timilehinolajolo'
     },
-    { 
-      title: "Building Connected Systems: Embedded Systems, IoT & AI", 
-      tag: "Panel Moderator - Agricultural Society of Automation Practicing Engineers", 
-      date: "July 2026", 
-      linkText: "view event",
-      url: "https://calendar.google.com/calendar/u/0/share?slt=1AczbfHNm6RKZj2twNf7f7WwgAEUA2uW8Km1mvDdsW3FMJXSr5Zgb3LeunhI4fDq9q3nvJX6dTrM93w",
-      desc: "Moderated a 2-hour virtual panel discussion bridging the gap between hardware architecture, IoT solutions, and artificial intelligence for a diverse engineering community."
+    {
+      title: 'Stepping Out of the Box: My Journey to Microsoft Learn Student Ambassador',
+      date: 'Sep 1, 2026',
+      category: 'Notes',
+      excerpt:
+        'For the longest time, I felt like I was standing on the outside of the tech world looking in.',
+      url: 'https://medium.com/@Timilehinolajolo/stepping-out-of-the-box-my-journey-to-microsoft-learn-student-ambassador-c5619b4c4efa'
     },
-    { 
-      title: "From Static to Interactive: your first step in js", 
-      tag: "Talk - Microsoft Student Ambassador, FUNAAB", 
-      date: "June 2026", 
-      linkText: "view here",
-      url: "https://drive.google.com/file/d/1L6o-fBkElueJ6S2wUNUMVhVu3Rkx87zH/view?usp=drivesdk",
-      desc: "An introductory session and live coding act demonstrating how to transform static HTML frameworks into dynamic, functional applications using JavaScript."
-    },
-    { 
-      title: "Engineering Beyond the classroom: Building skills for the future", 
-      tag: "Talk - Nigerian Institution of Agricultural Engineering Student Body, FUNAAB", 
-      date: "Nov 2026", 
-      linkText: "view here",
-      url: "https://drive.google.com/file/d/1AzbqdTLdK60VbBIfm7ymhUkh9WPbdKpl/view",
-      desc: "A focused discussion on bridging the gap between theoretical academic coursework and the practical, technical competencies required in the modern engineering industry."
-    },
-    { 
-      title: "The Spark in the dark", 
-      tag: "Blog", 
-      date: "Dec 2025", 
-      linkText: "read here",
-      url: "https://medium.com/@Timilehinolajolo/the-spark-in-the-dark-5a03ff50d0af",
-      desc: "A reflective piece exploring the challenges of early technical pursuits and how to maintain momentum when debugging complex development issues."
+    {
+      title: 'The Spark in the Dark',
+      date: 'Dec 24, 2025',
+      category: 'Notes',
+      excerpt:
+        'This isn’t a success story, it’s a process story. A raw look at starting a tech journey with an old MacBook, a lot of rejection...',
+      url: 'https://medium.com/@Timilehinolajolo/the-spark-in-the-dark-5a03ff50d0af'
     }
-];
+    // Add future ML / DL, Books, or Kitchen posts here
+  ];
+
+  const filteredPosts =
+    activeBlogCategory === 'All'
+      ? blogPosts
+      : blogPosts.filter((post) => post.category === activeBlogCategory);
 
   return (
-    <div className="relative min-h-screen bg-white text-gray-900 font-sans selection:bg-blue-700 selection:text-white overflow-hidden flex flex-col">
-      
-      {/* Subtle interactive mesh gradient background */}
-      <motion.div 
-        className="pointer-events-none fixed inset-0 opacity-[0.03]"
-        animate={{
-          background: `radial-gradient(600px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(29, 78, 216, 1), transparent 40%)`
-        }}
-      />
-
+    <div className="min-h-screen bg-white text-black font-sans antialiased flex flex-col selection:bg-black selection:text-white">
       {/* TOP NAVIGATION */}
-      <nav className="relative z-20 w-full px-6 py-8 flex flex-col sm:flex-row justify-between items-center border-b border-gray-200 max-w-5xl mx-auto gap-4">
-        <span className="font-serif text-xl tracking-tight font-medium text-black">Taiwo Timilehin Olajolo</span>
-        <div className="flex gap-6 text-sm font-mono uppercase tracking-widest text-gray-500">
-          <a href="#about" className="hover:text-blue-700 transition-colors">About</a>
-          <a href="#experience" className="hover:text-blue-700 transition-colors">Experience</a>
-          <a href="#projects" className="hover:text-blue-700 transition-colors">Projects</a>
-          <a href="#blog" className="hover:text-blue-700 transition-colors">Blog</a>
-        </div>
-      </nav>
+      <header className="w-full border-b border-neutral-200 bg-white sticky top-0 z-20">
+        <nav className="max-w-3xl mx-auto px-6 py-4 flex justify-between items-center">
+          <button
+            onClick={openHome}
+            className="text-sm font-medium tracking-tight text-black cursor-pointer"
+          >
+            Taiwo Timilehin Olajolo
+          </button>
 
-      <main className="flex-grow max-w-4xl mx-auto px-6 py-5 relative z-10 w-full">
-        <motion.div variants={staggerContainer} initial="hidden" animate="visible" className="space-y-8">
-          
-          {/* COMBINED HERO & ABOUT SECTION */}
-          <motion.section id="about" variants={meltIn} className="flex flex-col md:flex-row items-center md:items-start justify-between gap-12 pt-8 w-full">
-            
-            {/* LEFT SIDE: Name, Socials, About Text */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left space-y-6 order-2 md:order-1 flex-grow max-w-2xl">
-              
-              <motion.h1 
-                className="text-5xl md:text-7xl font-serif tracking-tight text-black"
-                whileHover={{ scale: 0.98 }}
-                transition={{ duration: 0.4, ease: "easeOut" }}
-              >
-                Taiwo Timilehin Olajolo
-              </motion.h1>
+          <div className="flex items-center gap-6 text-sm text-neutral-600">
+            <button
+              onClick={openHome}
+              className={`cursor-pointer hover:text-black transition-colors ${
+                activePage === 'home' ? 'text-black font-medium' : ''
+              }`}
+            >
+              Home
+            </button>
+            <a
+              href="#research"
+              onClick={(e) => handleSectionClick(e, 'research')}
+              className="hover:text-black transition-colors"
+            >
+              Research
+            </a>
+            <a
+              href="#experience"
+              onClick={(e) => handleSectionClick(e, 'experience')}
+              className="hover:text-black transition-colors"
+            >
+              Experience
+            </a>
+            <a
+              href="#news"
+              onClick={(e) => handleSectionClick(e, 'news')}
+              className="hover:text-black transition-colors"
+            >
+              News
+            </a>
+            <button
+              onClick={openBlog}
+              className={`cursor-pointer hover:text-black transition-colors ${
+                activePage === 'blog' ? 'text-black font-medium' : ''
+              }`}
+            >
+              Blog
+            </button>
+          </div>
+        </nav>
+      </header>
 
-              <div className="space-y-4 font-mono text-sm uppercase tracking-wider text-gray-600">
-                <a href="mailto:timilehin.olajolo@gmail.com" className="block hover:text-blue-700 transition-colors duration-300">
-                  timilehin.olajolo@gmail.com
-                </a>
-                <div className="flex justify-center md:justify-start gap-6 pt-2">
-                  {socialLinks.map((platform) => (
-                    <motion.a 
-                      key={platform.name} 
-                      href={platform.url} 
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ y: -3, color: platform.color }}
-                      className="text-gray-400 hover:text-black transition-colors duration-300"
+      {/* MAIN CONTENT */}
+      <main className="flex-grow max-w-3xl mx-auto px-6 py-12 w-full">
+        {activePage === 'home' ? (
+          /* ================= MAIN ACADEMIC & ENGINEERING PAGE ================= */
+          <div className="space-y-14">
+            {/* HERO / BIO */}
+            <section className="flex flex-col-reverse sm:flex-row items-start justify-between gap-8">
+              <div className="space-y-4 flex-1">
+                <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-black">
+                  Taiwo Timilehin Olajolo
+                </h1>
+
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm">
+                  {headerLinks.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.url}
+                      target={item.label === 'Email' ? undefined : '_blank'}
+                      rel={item.label === 'Email' ? undefined : 'noopener noreferrer'}
+                      className="text-black underline underline-offset-4 decoration-neutral-300 hover:decoration-black transition-colors"
                     >
-                      {platform.icon}
-                    </motion.a>
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+
+                <div className="space-y-3.5 text-[15px] leading-relaxed text-neutral-800 pt-2">
+                  <p>
+                    I am Taiwo Timilehin Olajolo, a final-year Engineering student at the
+                    Federal University of Agriculture, Abeokuta (FUNAAB), Nigeria,
+                    where I also serve as Class Representative. Previously, I completed a
+                    6-month industrial placement at Seven-Up Bottling Company, Ikeja,
+                    working across maintenance planning, utility operations, and automated
+                    production lines.
+                  </p>
+                  <p>
+                    My work sits at the intersection of applied machine learning for soil and
+                    water conservation, human-centered AI interfaces, and industrial workflow
+                    automation. I am particularly interested in building reliable technical
+                    systems and interfaces that help people understand, audit, and act on
+                    data-driven recommendations.
+                  </p>
+                </div>
+              </div>
+
+              <div className="w-36 sm:w-44 aspect-[4/5] border border-neutral-200 bg-neutral-50 overflow-hidden flex-shrink-0">
+                <img
+                  src={profilePic}
+                  alt="Taiwo Timilehin Olajolo"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </section>
+
+            {/* RESEARCH & PROJECTS */}
+            <section id="research" className="space-y-6 pt-2">
+              <h2 className="text-xl font-semibold tracking-tight text-black border-b border-neutral-200 pb-2">
+                Research &amp; Projects
+              </h2>
+
+              <div className="space-y-7">
+                {researchAndProjects.map((item, idx) => (
+                  <div key={idx} className="flex flex-col sm:flex-row gap-2 sm:gap-6">
+                    <div className="w-14 flex-shrink-0 pt-0.5">
+                      <span className="inline-block text-xs font-mono px-2 py-0.5 border border-neutral-300 text-neutral-700">
+                        {item.year}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5 flex-1">
+                      <h3 className="text-base font-semibold text-black leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm text-neutral-600">{item.authors}</p>
+                      <p className="text-sm italic text-neutral-700">{item.venue}</p>
+                      <p className="text-sm text-neutral-600 leading-relaxed pt-0.5">
+                        {item.summary}
+                      </p>
+
+                      {item.links.length > 0 && (
+                        <div className="flex flex-wrap gap-2 pt-1.5">
+                          {item.links.map((link, lIdx) => (
+                            <a
+                              key={lIdx}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="text-xs font-mono px-2.5 py-1 border border-black text-black hover:bg-black hover:text-white transition-colors"
+                            >
+                              {link.label}
+                            </a>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* EXPERIENCE */}
+            <section id="experience" className="space-y-6 pt-2">
+              <h2 className="text-xl font-semibold tracking-tight text-black border-b border-neutral-200 pb-2">
+                Experience
+              </h2>
+
+              <div className="space-y-7">
+                {experienceData.map((item, idx) => (
+                  <div key={idx} className="flex flex-col sm:flex-row gap-2 sm:gap-6">
+                    <div className="sm:w-36 flex-shrink-0 pt-0.5">
+                      <span className="text-xs font-mono text-neutral-500">
+                        {item.period}
+                      </span>
+                    </div>
+
+                    <div className="space-y-1.5 flex-1">
+                      <h3 className="text-base font-semibold text-black leading-snug">
+                        {item.role}
+                      </h3>
+                      <p className="text-sm italic text-neutral-700">{item.org}</p>
+                      <p className="text-sm text-neutral-600 leading-relaxed pt-0.5">
+                        {item.summary}
+                      </p>
+
+                      {item.link && (
+                        <div className="pt-1.5">
+                          <a
+                            href={item.link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-block text-xs font-mono px-2.5 py-1 border border-black text-black hover:bg-black hover:text-white transition-colors"
+                          >
+                            {item.link.label}
+                          </a>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            {/* NEWS (TALKS, PANELS & MILESTONES ONLY) */}
+            <section id="news" className="space-y-5 pt-2">
+              <div className="flex items-center justify-between border-b border-neutral-200 pb-2">
+                <h2 className="text-xl font-semibold tracking-tight text-black">News</h2>
+                <div className="flex gap-2">
+                  {Object.keys(newsByYear).map((year) => (
+                    <button
+                      key={year}
+                      onClick={() => setActiveNewsYear(year)}
+                      className={`text-xs font-mono px-2.5 py-1 border transition-colors cursor-pointer ${
+                        activeNewsYear === year
+                          ? 'bg-black text-white border-black'
+                          : 'bg-white text-neutral-600 border-neutral-300 hover:border-black hover:text-black'
+                      }`}
+                    >
+                      {year}
+                    </button>
                   ))}
                 </div>
               </div>
 
-              <div className="space-y-6 text-lg font-light leading-relaxed text-gray-800 pt-4">
-                <p>
-                  Hello! I am a final-year student in Agriculture and Bioresources Engineering at the Federal University of Agriculture, Abeokuta. 
-                </p>
-                <p>
-                  My interest lies in soil and water conservation engineering using Machine Learning and Natural Language Processing (ML/NLP).
-                </p>
-                <p>
-                  I am also a software developer focused on building clean web apps.{" "}
-                  <a 
-                    href="https://timilehinolajolo.onrender.com" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="text-blue-700 border-b border-blue-700/30 hover:border-blue-700 transition-colors italic font-medium"
-                  >
-                    View my software portfolio here.
-                  </a>
-                </p>
-              </div>
-              
-              <div className="pt-4">
-                <motion.button 
-                  whileHover={{ scale: 1.02, backgroundColor: "#1d4ed8", borderColor: "#1d4ed8", color: "#fff" }}
-                  whileTap={{ scale: 0.98 }}
-                  className="px-8 py-3 border border-gray-900 text-gray-900 font-mono text-sm uppercase tracking-widest transition-colors duration-300 rounded-sm"
-                >
-                  <a href="#" target="_blank" rel="noopener noreferrer">VIEW MY RESUME</a>
-                </motion.button>
-              </div>
-            </div>
-
-            {/* RIGHT SIDE: Profile Image */}
-            <motion.div 
-              whileHover={{ scale: 1.02, rotate: 2 }}
-              className="w-48 sm:w-56 md:w-64 aspect-[4/5] rounded-2xl border-2 border-gray-200 bg-gray-50 flex items-center justify-center overflow-hidden shadow-sm flex-shrink-0 order-1 md:order-2 mt-4 md:mt-0"
-            >
-              <img 
-                src={profilePic} 
-                alt="Taiwo Timilehin Olajolo" 
-                className="w-full h-full object-cover"
-              />
-            </motion.div>
-          </motion.section>
-
-          {/* EXPERIENCE SECTION */}
-          <motion.section id="experience" variants={meltIn} className="space-y-12 pt-16">
-            <h2 className="text-sm font-mono uppercase tracking-widest text-blue-700/80 border-b border-gray-200 pb-4"> / Experience /</h2>
-            
-            <div className="space-y-12">
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="md:col-span-1 font-mono text-xs text-gray-500 mt-2">Mar 2026 — Aug 2026</div>
-                <div className="md:col-span-3 space-y-2">
-                  <h3 className="text-2xl font-serif text-black">Seven-Up Bottling Company, Ikeja</h3>
-                  <p className="font-medium text-gray-800">Engineering Intern</p>
-                  <p className="font-light text-gray-600 leading-relaxed text-sm">
-                    Working as a maintenance planner to log and execute daily engineering plant operations, ensuring high operational uptime through rigorous tracking and technical reporting. Gained hands-on mechanical experience in utility operations, specifically managing and maintaining water treatment facilities and Effluent Treatment Plant (ETP) systems.
-                  </p>
-                  <p className="font-mono text-xs text-gray-500 mt-2">Core skills: SAP S/4HANA, VBA, Excel, SAP GUI Scripting API</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="md:col-span-1 font-mono text-xs text-gray-500 mt-2">Jul 2025 — Sep 2025</div>
-                <div className="md:col-span-3 space-y-2">
-                  <h3 className="text-2xl font-serif text-black">Emobella Engineering</h3>
-                  <p className="font-medium text-gray-800">Engineering Intern</p>
-                  <p className="font-light text-gray-600 leading-relaxed text-sm">
-                    Assisted with core engineering design, structural planning, and technical drafting for ongoing facility projects.
-                  </p>
-                  <p className="font-mono text-xs text-gray-500 mt-2">Core skills: Matlab, AutoCAD</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="md:col-span-1 font-mono text-xs text-gray-500 mt-2">Apr 2020 — Present</div>
-                <div className="md:col-span-3 space-y-2">
-                  <h3 className="text-2xl font-serif text-black">Microsoft</h3>
-                  <p className="font-medium text-gray-800">Associate, Microsoft Student Ambassador, FUNAAB</p>
-                  <p className="font-light text-gray-600 leading-relaxed text-sm">
-                    Fostering technology communities across the university landscape, mentoring peers, and actively advocating for modern student developer resources on campus
-                  </p>
-                  <p className="font-mono text-xs text-gray-500 mt-2">Core skills: Software Development</p>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                <div className="md:col-span-1 font-mono text-xs text-gray-500 mt-2">Apr 2023 — Present</div>
-                <div className="md:col-span-3 space-y-2">
-                  <h3 className="text-2xl font-serif text-black">Federal University of Agriculture, Abeokuta</h3>
-                  <p className="font-medium text-gray-800">Head of Class, Agricultural Bioresources Engineering, Class 2022/2023</p>
-                  <p className="font-light text-gray-600 leading-relaxed text-sm">
-                    Serving as the primary academic liaison between the university faculty, administration, and the engineering student body. Responsible for coordinating academic schedules, disseminating critical curriculum updates, and advocating for student welfare and resources.
-                  </p>
-                  <p className="font-mono text-xs text-gray-500 mt-2">Core skills: Leadership, Communication, Project Coordination</p>
-                </div>
-              </div>
-            </div>
-          </motion.section>
-
-          {/* PROJECTS SECTION - News Style */}
-          <motion.section id="projects" variants={meltIn} className="space-y-8 pt-16">
-            <h2 className="text-sm font-mono uppercase tracking-widest text-blue-700/80 border-b border-gray-200 pb-4">/ Projects /</h2>
-            
-            {/* News Headline/Institution Header */}
-            <div className="py-1 mb-3 sm:mb-0">
-              <h3 className="text-l md:text-xl font-serif text-black tracking-tight">Federal University of Agriculture, Abeokuta</h3>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 pt-3 sm:pt-1">
-              {projectsData.map((project, idx) => (
-                <motion.div 
-                  key={idx}
-                  whileHover={{ y: -4 }}
-                  transition={{ duration: 0.3 }}
-                  className="flex flex-col space-y-4 group"
-                >
-                  <div>
-                    <h4 className="text-l  sm:pt-5 font-serif text-black font-semibold leading-tight group-hover:text-blue-700 transition-colors">
-                      {project.title}
-                    </h4>
-                    <div className="mt-1 text-sm inline-block bg-gray-100 text-gray-800 text-xs font-mono px-2 py-1 tracking-wider">
-                      {project.role}
-                    </div>
-                  </div>
-                  <p className="text-sm font-light text-gray-600 leading-relaxed">
-                    {project.desc}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.section>
-
-          {/* BLOG SECTION */}
-          <motion.section id="blog" variants={meltIn} className="space-y-12 pt-16">
-            <h2 className="text-sm font-mono uppercase tracking-widest text-blue-700/80 border-b border-gray-200 pb-4">/ Blogs /</h2>
-            
-            <div className="space-y-8">
-              <h3 className="font-serif text-2xl text-black italic">Talks & Engagement</h3>
-              
-              <div className="space-y-10">
-                {blogPosts.map((post, idx) => (
-                  <motion.div 
-                    key={idx}
-                    whileHover={{ x: 8 }}
-                    transition={{ type: "spring", stiffness: 300, damping: 20 }}
-                    className="flex flex-col md:flex-row gap-6 p-4 -ml-4 border border-transparent hover:border-gray-200 hover:bg-gray-50 rounded-lg transition-all duration-300 hover:shadow-sm"
-                  >
-                    <div className="w-full md:w-1/4 font-mono text-xs text-gray-500 mt-1 flex flex-col gap-2">
-                      <span>{post.date}</span>
-                      <span className="w-fit px-2 py-1 bg-blue-50 text-blue-700 rounded-sm font-medium">{post.tag}</span>
-                    </div>
-                    <div className="w-full md:w-3/4 space-y-3">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h4 className="text-xl font-serif text-black">{post.title}</h4>
-                        <a 
-                          href={post.url} 
-                          target="_blank" 
+              <ul className="space-y-3.5 text-sm leading-relaxed text-neutral-800">
+                {newsByYear[activeNewsYear].map((entry, idx) => (
+                  <li key={idx} className="flex flex-col sm:flex-row gap-1 sm:gap-4">
+                    <span className="font-semibold text-black sm:w-24 flex-shrink-0">
+                      {entry.date}:
+                    </span>
+                    <span className="flex-1">
+                      {entry.text}{' '}
+                      {entry.link && (
+                        <a
+                          href={entry.link.url}
+                          target="_blank"
                           rel="noopener noreferrer"
-                          className="font-mono text-xs uppercase tracking-wider text-blue-700 hover:text-black transition-colors whitespace-nowrap"
+                          className="text-black underline underline-offset-4 decoration-neutral-400 hover:decoration-black ml-1"
                         >
-                          [{post.linkText}]
+                          [{entry.link.label}]
                         </a>
-                      </div>
-                      <p className="text-sm font-light text-gray-600 leading-relaxed">
-                        {post.desc}
-                      </p>
-                    </div>
-                  </motion.div>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        ) : (
+          /* ================= DEDICATED BLOG WORLD ================= */
+          <div className="space-y-10">
+            <div className="space-y-4 border-b border-neutral-200 pb-6">
+              <button
+                onClick={openHome}
+                className="text-xs font-mono text-neutral-500 hover:text-black transition-colors cursor-pointer"
+              >
+                ← Back to Home
+              </button>
+
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                <div className="space-y-1.5">
+                  <h1 className="text-3xl font-semibold tracking-tight text-black">
+                    Blog
+                  </h1>
+                  <p className="text-sm text-neutral-600 max-w-xl leading-relaxed">
+                    A separate corner for technical notes on ML &amp; DL, book summaries, kitchen experiments, and personal essays.
+                  </p>
+                </div>
+
+                <a
+                  href="https://medium.com/@timilehinolajolo"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-mono text-black underline underline-offset-4 hover:text-neutral-500 flex-shrink-0"
+                >
+                  Medium ↗
+                </a>
+              </div>
+
+              {/* Category Filter Tabs */}
+              <div className="flex flex-wrap gap-2 pt-2">
+                {blogCategories.map((category) => (
+                  <button
+                    key={category}
+                    onClick={() => setActiveBlogCategory(category)}
+                    className={`text-xs font-mono px-3 py-1 border transition-colors cursor-pointer ${
+                      activeBlogCategory === category
+                        ? 'bg-black text-white border-black'
+                        : 'bg-white text-neutral-600 border-neutral-300 hover:border-black hover:text-black'
+                    }`}
+                  >
+                    {category}
+                  </button>
                 ))}
               </div>
             </div>
-          </motion.section>
 
-        </motion.div>
+            {/* Posts List */}
+            {filteredPosts.length > 0 ? (
+              <div className="divide-y divide-neutral-200">
+                {filteredPosts.map((post, idx) => (
+                  <article key={idx} className="py-6 first:pt-0 space-y-2">
+                    <div className="flex items-center gap-3 text-xs font-mono text-neutral-500">
+                      <span>{post.date}</span>
+                      <span>·</span>
+                      <span className="uppercase tracking-wider text-black">
+                        {post.category}
+                      </span>
+                    </div>
+                    <h2 className="text-lg font-semibold text-black leading-snug">
+                      <a
+                        href={post.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:underline underline-offset-4"
+                      >
+                        {post.title}
+                      </a>
+                    </h2>
+                    <p className="text-sm text-neutral-600 leading-relaxed">
+                      {post.excerpt}
+                    </p>
+                    <div className="pt-1">
+                      <a
+                        href={post.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs font-mono text-black underline underline-offset-4 hover:text-neutral-500"
+                      >
+                        Read ↗
+                      </a>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            ) : (
+              <div className="py-12 border border-dashed border-neutral-300 text-center space-y-1">
+                <p className="text-sm font-medium text-black">
+                  No posts in {activeBlogCategory} yet.
+                </p>
+                <p className="text-xs font-mono text-neutral-500">
+                  Coming soon.
+                </p>
+              </div>
+            )}
+          </div>
+        )}
       </main>
 
       {/* FOOTER */}
-      <footer className="relative z-10 w-full border-t border-gray-200 mt-20">
-        <div className="max-w-4xl mx-auto px-6 py-8 flex flex-col sm:flex-row justify-between items-center gap-3 text-sm font-mono text-gray-500">
-          <span>@ Copyright 2026 Timilehin Olajolo. Last Updated: July 31, 2026.</span>
-          <a href="#" className="hover:text-blue-700 transition-colors">Back to top ↑</a>
+      <footer className="w-full border-t border-neutral-200 mt-12">
+        <div className="max-w-3xl mx-auto px-6 py-6 text-xs text-neutral-500">
+          © Copyright 2026 Taiwo Timilehin Olajolo. Last updated: Dec, 2026.
         </div>
       </footer>
-
     </div>
   );
 };
